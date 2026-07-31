@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", // 결과 JS 문법 수준 (Node 18+)
+    "module": "ESNext", // import/export 유지 (type: module 과 짝)
+    "moduleResolution": "Bundler", // 확장자 없이 './foo' import 허용
+    "noEmit": true, // 타입 검사만, JS 출력 안 함 (build 도 결과물 없음)
+    "strict": true, // 엄격 검사 일괄 ON
+    "rootDir": ".", // 출력 폴더 구조의 기준 경로
+    "paths": {
+      "@/*": ["./src/*"] // @/lib/queue → src/lib/queue 별칭
+    },
+    "skipLibCheck": true, // node_modules 타입 검사 생략
+    "outDir": "dist" // 출력 폴더 (noEmit 때문에 지금은 무시됨)
+  },
+  "include": ["src/**/*.ts"], // 검사 대상
+  "exclude": ["node_modules/"] // 검사 제외
+}
